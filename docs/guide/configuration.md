@@ -10,8 +10,8 @@ SMTP and HTTP email relay credentials are configured in the Admin UI (**Admin â†
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `ORYVEN_VERSION` | `1.2.0` | Docker image tag to pull from GHCR (`1.2.0`, `latest`, or `develop`). |
-| `APP_VERSION` | `1.2.0` | Version reported by the API, UI, and update checker (set from `ORYVEN_VERSION` in compose). |
+| `ORYVEN_VERSION` | `1.2.1` | Docker image tag to pull from GHCR (`1.2.1`, `latest`, or `develop`). |
+| `APP_VERSION` | `1.2.1` | Version reported by the API, UI, and update checker (set from `ORYVEN_VERSION` in compose). |
 | `NODE_ENV` | `development` (`production` in compose) | Runtime environment (`development`, `test`, `production`). |
 | `LOG_LEVEL` | `info` | Structured log verbosity (`debug`, `info`, `warn`, `error`). |
 | `ORYVEN_BIND_ADDRESS` | `127.0.0.1` | Host interface bound by `oryven_web`. Change to `0.0.0.0` for LAN access. |
@@ -48,8 +48,9 @@ SMTP and HTTP email relay credentials are configured in the Admin UI (**Admin â†
 | Variable | Default | Description |
 | --- | --- | --- |
 | `AUTH_RATE_LIMIT_MAX` | `20` | Max authentication requests per window per IP. |
-| `RATE_LIMIT_MAX` | `300` (`120` in `.env.example`) | Max general API requests per window per IP. |
-| `RATE_LIMIT_WINDOW_MS` | `60000` | Rate limit sliding window in milliseconds. |
+| `RATE_LIMIT_MAX` | `300` (`120` in `.env.example`) | Max mutation and unauthenticated API requests per window (keyed per authenticated session/token behind reverse proxies, or by IP when unauthenticated). |
+| `RATE_LIMIT_READ_MAX` | `600` | Max authenticated `GET`/`HEAD` read requests per window per session/token. |
+| `RATE_LIMIT_WINDOW_MS` | `60000` | Rate limit window in milliseconds. |
 | `AUDIT_LOG_RETENTION_DAYS` | `90` | Number of days to retain System & Audit Logs (`7`â€“`3650`). Older entries are pruned automatically. |
 
 ## OIDC / SSO (Optional)

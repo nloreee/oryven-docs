@@ -71,7 +71,7 @@ Administrators can monitor and trigger Oryven core updates from **Admin → Syst
 ## Manual Docker Compose Upgrade
 
 1. Take a full backup (above).
-2. Update `ORYVEN_VERSION` in `.env` (for example `ORYVEN_VERSION=1.2.0`).
+2. Update `ORYVEN_VERSION` in `.env` (for example `ORYVEN_VERSION=1.2.1`).
 3. Pull the new images and recreate the stack:
 
 ```bash
@@ -79,15 +79,15 @@ docker compose -f docker-compose.prod.yml pull
 docker compose -f docker-compose.prod.yml up -d
 ```
 
-`oryven_migrate` automatically runs any pending SQL migrations before `oryven_api` and `oryven_worker` start (`0034` through `0045` when upgrading from `v1.1.0`, covering hot-query indexes, the in-app notifications inbox, ignored TV items, seasonal decorations, and release-driven media reminders).
+`oryven_migrate` automatically runs any pending SQL migrations before `oryven_api` and `oryven_worker` start (`0046` when upgrading from `v1.2.0`, or `0034` through `0046` when upgrading from `v1.1.0`).
 
-::: warning Upgrading from `v1.1.0` to `v1.2.0` — Mandatory PostgreSQL Backup
-Migration `0045_media_reminders_unique_active.sql` is **forward-only**: before creating the partial unique index enforcing one active reminder per `(user_id, media_item_id)`, it automatically deduplicates any pre-existing multiple active (`upcoming`) reminders on the same title by keeping the most recently updated row and marking older duplicates as `dismissed`.
+::: warning Upgrading from `v1.2.0` to `v1.2.1` — Mandatory PostgreSQL Backup
+Migration `0046_unify_follow_friendships.sql` migrates existing accepted friendships (`user_friendships`) into bidirectional accepted follows (`user_follows`), converts pending friend requests into unidirectional follows (honoring `require_follow_approval`), and sets `user_privacy_settings.auto_publish_activity` default to `true`.
 
-Always take a full PostgreSQL backup before upgrading—rolling back to `v1.1.0` requires restoring from that backup.
+Always take a full PostgreSQL backup before upgrading—rolling back to `v1.2.0` requires restoring from that backup.
 :::
 
-Oryven v1.2.0 is the current release. Review its release notes before upgrading and keep the full backup until the new stack is healthy.
+Oryven v1.2.1 is the current release. Review its release notes before upgrading and keep the full backup until the new stack is healthy.
 
 ## Plugin Updates
 

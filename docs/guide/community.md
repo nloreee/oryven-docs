@@ -15,8 +15,8 @@ Open **Settings → Privacy** to configure visibility per profile section:
 
 From **Community** or any member's profile:
 
-- **Follow**: Follow instance members to see their public reviews and activity in the **Following** feed (honoring follow approval on protected profiles).
-- **Friends**: Send, accept, or remove reciprocal friend requests.
+- **Follow & Friends (Unified Model)**: Follow instance members to see their updates in the **Following** feed (honoring follow approval on protected profiles). When two members follow each other (mutual accepted follow), they automatically become **Friends** — there are no separate friend requests. Unfollowing removes the friendship while preserving the other member's follow.
+- **Activity Feed**: View watches (movies and TV episodes with `SxxExx` metadata), reviews (with spoiler reveal guards), library updates, and shared collections, with type filters (`All`, `Watches`, `Reviews`, `Library`, `Collections`), scopes (`Discover`, `Following`, `Friends`), and progressive loading.
 - **Mute**: Hide a member's posts or activity from your feed without notifying them (enforced via RLS on `user_mutes`).
 - **Block**: Strict reciprocal block preventing either user from viewing each other's profile, commenting on reviews, or interacting with content. Blocked users are filtered out server-side.
 
