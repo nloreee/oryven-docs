@@ -71,7 +71,7 @@ Administrators can monitor and trigger Oryven core updates from **Admin → Syst
 ## Manual Docker Compose Upgrade
 
 1. Take a full backup (above).
-2. Update `ORYVEN_VERSION` in `.env` (for example `ORYVEN_VERSION=1.2.2`).
+2. Update `ORYVEN_VERSION` in `.env` (for example `ORYVEN_VERSION=1.2.3`).
 3. Pull the new images and recreate the stack:
 
 ```bash
@@ -79,19 +79,23 @@ docker compose -f docker-compose.prod.yml pull
 docker compose -f docker-compose.prod.yml up -d
 ```
 
-`oryven_migrate` automatically runs any pending SQL migrations before `oryven_api` and `oryven_worker` start (`0047` when upgrading from `v1.2.1`, `0046`–`0047` when upgrading from `v1.2.0`, or `0034` through `0047` when upgrading from `v1.1.0`).
+`oryven_migrate` automatically runs any pending SQL migrations before `oryven_api` and `oryven_worker` start (no new migrations from `v1.2.2`, `0047` when upgrading from `v1.2.1`, `0046`–`0047` when upgrading from `v1.2.0`, or `0034` through `0047` when upgrading from `v1.1.0`).
 
-::: tip Upgrading from `v1.2.1` to `v1.2.2`
+::: tip Upgrading from `v1.2.2` to `v1.2.3`
+No new database migrations are required when upgrading from `v1.2.2` to `v1.2.3`. Taking a PostgreSQL backup before upgrading is still recommended.
+:::
+
+::: tip Upgrading from `v1.2.1` to `v1.2.2` / `v1.2.3`
 Migration `0047_fix_rls_bypass_value.sql` aligns the PostgreSQL RLS bypass policies on `user_notifications` and `user_tv_ignores` (`app.bypass_rls = 'on'`) so background worker reminder delivery and social notifications succeed under the non-superuser `oryven_app` role. No data is mutated; taking a PostgreSQL backup before upgrading is still recommended.
 :::
 
-::: warning Upgrading from `v1.2.0` to `v1.2.1` / `v1.2.2` — Mandatory PostgreSQL Backup
+::: warning Upgrading from `v1.2.0` to `v1.2.1`+ — Mandatory PostgreSQL Backup
 Migration `0046_unify_follow_friendships.sql` migrates existing accepted friendships (`user_friendships`) into bidirectional accepted follows (`user_follows`), converts pending friend requests into unidirectional follows (honoring `require_follow_approval`), and sets `user_privacy_settings.auto_publish_activity` default to `true`.
 
 Always take a full PostgreSQL backup before upgrading—rolling back to `v1.2.0` requires restoring from that backup.
 :::
 
-Oryven v1.2.2 is the current release. Review its release notes before upgrading and keep the full backup until the new stack is healthy.
+Oryven v1.2.3 is the current release. Review its release notes before upgrading and keep the full backup until the new stack is healthy.
 
 ## Plugin Updates
 
