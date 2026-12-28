@@ -112,3 +112,11 @@ Oryven Core sends **zero telemetry** — no telemetry environment variables exis
 | `WORKER_POLL_INTERVAL_MS` | `2000` | Outbox/job polling interval in milliseconds. |
 | `WORKER_CONCURRENCY` | `2` | Maximum concurrent background jobs (`1`–`32`). |
 | `WORKER_SHUTDOWN_TIMEOUT_MS` | `15000` | Graceful shutdown timeout in milliseconds. |
+
+## Reverse Proxy & Real Client IP
+
+When running `oryven_web` behind a reverse proxy (Caddy, Traefik, Pangolin, Cloudflare Tunnel, Nginx Proxy Manager), Oryven resolves the real client IP from forwarded headers (`CF-Connecting-IP`, `X-Real-IP`, `X-Forwarded-For`) for accurate rate-limiting buckets, session metadata, and audit logs. Ensure your reverse proxy forwards the client IP header to `oryven_web`.
+
+## Public Demo Mode (`DEMO_MODE`)
+
+For hosting a public read-only/sandbox demo instance (like [demo.oryven.dpdns.org](https://demo.oryven.dpdns.org)), Oryven supports an isolated `DEMO_MODE` backed by a bundled ~500-media catalog snapshot, ephemeral per-visitor sandbox sessions, automatic session TTL/cap cleanup, and read-only admin preview. See `infrastructure/demo/` in the main repository for `docker-compose.demo.yml` and `.env.demo.example`.

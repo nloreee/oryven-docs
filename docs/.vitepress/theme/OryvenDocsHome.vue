@@ -83,6 +83,15 @@ const sections = [
             <a href="/guide/introduction" class="btn-primary">Read the Guide</a>
             <a href="/guide/docker-deployment" class="btn-secondary">Docker Deployment</a>
             <a
+              href="https://demo.oryven.dpdns.org"
+              target="_blank"
+              rel="noreferrer"
+              class="btn-link notranslate"
+              translate="no"
+            >
+              Live Demo ↗
+            </a>
+            <a
               href="https://github.com/nloreee/oryven"
               target="_blank"
               rel="noreferrer"
@@ -108,7 +117,7 @@ const sections = [
       <dl class="spec-strip">
         <div>
           <dt>Release</dt>
-          <dd class="notranslate" translate="no">v1.2.2</dd>
+          <dd class="notranslate" translate="no">v1.2.3</dd>
         </div>
         <div>
           <dt>Isolation</dt>

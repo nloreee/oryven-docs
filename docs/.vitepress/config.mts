@@ -31,6 +31,7 @@ export default defineConfig({
       { text: "Plugins", link: "/plugins/overview" },
       { text: "API & Architecture", link: "/reference/api" },
       { text: "Contribute", link: "/contributing/docs" },
+      { text: "Live Demo", link: "https://demo.oryven.dpdns.org" },
     ],
 
     sidebar: [

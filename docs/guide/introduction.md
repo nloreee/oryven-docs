@@ -6,6 +6,10 @@
 Oryven's web application ships with **English** and **Italian** built in and supports additional **Community Language Packs** as data-only plugins. This documentation is authored in English; you can translate any page on demand using the language menu in the top navigation bar, powered by **Google Translate** (loaded only when you choose another language, while code blocks, commands, and API paths stay in English).
 :::
 
+::: tip Try the Live Demo
+Want to explore Oryven before self-hosting? Open the public isolated sandbox at **[demo.oryven.dpdns.org](https://demo.oryven.dpdns.org)** — no account required. Each visitor gets an isolated session with a pre-seeded catalog (~450 movies, TV shows, and anime), full tracking/collections/community features, and a read-only Admin preview.
+:::
+
 ## Key Capabilities
 
 - **Unified Media Tracking**: Track movies, TV shows, and anime with TMDB and AniList metadata, automatic **Next Up** episode queues, the ability to **ignore individual TV seasons or episodes** from progress/Next Up/calendar/stats, unlimited rewatches, optional watch times (or unknown dates), playback progress, and a `Dropped` status that preserves watch history.
@@ -18,8 +22,8 @@ Oryven's web application ships with **English** and **Italian** built in and sup
 
 ## Interface Overview
 
-- **Desktop**: Collapsible left navigation rail grouped into *Tracking* (Home, Discover, Library), *Archive & Insights* (Collections, History, Calendar, Statistics), *Social & Tools* (Community, Plugins & Import), active plugin pages, and Admin Console, paired with a sticky top bar featuring `⌘K` / `Ctrl+K` quick search, the **Notifications** bell inbox, and **Add a title**. Right-click context menus are available across Home, Next Up, Discover (including Anime), Library, Collections, and History.
-- **Mobile & PWA**: Installable Progressive Web App with a 4-item bottom navigation dock (*Home*, *Discover*, *Library*, *More*), a safe-area bottom sheet for secondary sections, notifications, and active plugins, and touch-friendly bottom-sheet context menus.
+- **Desktop**: Collapsible left navigation rail grouped into *Tracking* (Home, Discover, Library), *Archive & Insights* (Collections, History, Calendar, Statistics), *Social & Tools* (Community, Plugins & Import), active plugin pages, and Admin Console, paired with a sticky top bar featuring `⌘K` / `Ctrl+K` unified library + TMDB search, the **Notifications** bell inbox, and **Add a title**. Collections support drag-and-drop reordering, and right-click context menus are available across Home, Next Up, Discover (including Anime), Library, Collections, and History.
+- **Mobile & PWA**: Installable Progressive Web App with an auto-detected Android/iOS install guide, streamlined mobile top bar, 4-item bottom navigation dock (*Home*, *Discover*, *Library*, *More*), a safe-area bottom sheet for secondary sections, notifications, and active plugins, and touch-friendly bottom-sheet context menus.
 
 ## Next Steps
 
