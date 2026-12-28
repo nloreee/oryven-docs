@@ -40,9 +40,13 @@ export default defineConfig({
         items: [
           { text: "Introduction", link: "/guide/introduction" },
           { text: "Docker Deployment", link: "/guide/docker-deployment" },
+          { text: "App Store Templates", link: "/guide/store-templates" },
           { text: "Configuration (.env)", link: "/guide/configuration" },
           { text: "First-Time Setup", link: "/guide/first-setup" },
-          { text: "Upgrading, Updates & Backups", link: "/guide/upgrading" },
+          { text: "Reverse Proxy Setup", link: "/guide/reverse-proxy" },
+          { text: "Backup & Restore", link: "/guide/backup-and-restore" },
+          { text: "Upgrading & Rollback", link: "/guide/upgrading" },
+          { text: "Troubleshooting", link: "/guide/troubleshooting" },
         ],
       },
       {

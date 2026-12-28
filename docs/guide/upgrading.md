@@ -1,6 +1,8 @@
-# Upgrading, Updates & Backups
+# Upgrading, Updates & Rollback
 
-## Backups (Database + Storage + `.env`)
+For complete backup, automation, and from-scratch restore procedures (including expected timings and verification steps), see the dedicated [Backup & Restore](/guide/backup-and-restore) guide.
+
+## Pre-Upgrade Backup (Database + Storage + `.env`)
 
 A complete Oryven backup consists of **three** items:
 
@@ -96,6 +98,22 @@ Always take a full PostgreSQL backup before upgrading—rolling back to `v1.2.0`
 :::
 
 Oryven v1.2.3 is the current release. Review its release notes before upgrading and keep the full backup until the new stack is healthy.
+
+## Realistic Rollback
+
+Drizzle SQL migrations in Oryven are **forward-only**: simply reverting `ORYVEN_VERSION` to an older image tag without restoring the database can fail if the newer version added or modified tables, columns, or RLS policies.
+
+To roll back safely:
+
+1. Stop the application containers (**never pass `-v`**):
+
+```bash
+docker compose -f docker-compose.prod.yml stop oryven_web oryven_api oryven_worker
+```
+
+2. Restore the PostgreSQL backup taken before the upgrade (and `storage-data` if plugins or uploads changed) following [Backup & Restore](/guide/backup-and-restore).
+3. Revert `ORYVEN_VERSION` in `.env` to the previous release tag.
+4. Start the previous stack (`docker compose -f docker-compose.prod.yml up -d`) and verify `/health`, `/ready`, and `/api/v1/system`.
 
 ## Plugin Updates
 
