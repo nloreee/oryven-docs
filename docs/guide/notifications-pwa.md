@@ -21,6 +21,8 @@ You can configure personal release reminders directly from any **Movie** or **TV
 
 ## Installing the PWA
 
+Oryven includes a built-in **Install PWA** guide that automatically detects Android, iOS/Safari, and desktop browsers and walks you through installing the app (or triggers the native install prompt when supported).
+
 When served over HTTPS:
 
 - **iOS / Safari**: Tap **Share → Add to Home Screen**.
