@@ -120,3 +120,10 @@ curl -fsS http://127.0.0.1:8080/ready
 - `storage-data` (`/var/lib/oryven` in `oryven_api` and `oryven_worker`): One-time `setup-token.txt` (removed after bootstrap) and installed plugin bundles (`/var/lib/oryven/plugins/`).
 
 Proceed to [First-Time Setup](/guide/first-setup) once the stack is running.
+
+## Related Guides
+
+- [Reverse Proxy Setup (Nginx, Caddy, Traefik, NPM)](/guide/reverse-proxy)
+- [Self-Hosted App Store Templates (Unraid, CasaOS, Umbrel)](/guide/store-templates)
+- [Backup & Restore](/guide/backup-and-restore)
+- [Troubleshooting](/guide/troubleshooting)

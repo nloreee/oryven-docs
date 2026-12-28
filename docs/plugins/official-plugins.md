@@ -1,8 +1,8 @@
 # Official Plugins
 
-Oryven maintains **five** official public plugins. None of them are pre-installed — install only the ones you want from **Admin → Plugins** using their GitHub repository URL or release `.zip`.
+Oryven maintains **four** official public plugins. None of them are pre-installed — install only the ones you want from **Admin → Plugins** using their GitHub repository URL or release `.zip`.
 
-All five plugins target **Oryven Plugin SDK `0.2.0`** and require Oryven `>= 0.1.0`.
+All four plugins target **Oryven Plugin SDK `0.2.0`** and require Oryven `>= 0.1.0`.
 
 ---
 
@@ -41,16 +41,3 @@ All five plugins target **Oryven Plugin SDK `0.2.0`** and require Oryven `>= 0.1
 - **What it does**: Adds a **Where to Watch** section directly on Movie and TV Show detail pages showing regional streaming, rent, and buy availability with direct platform links. Uses Oryven's mediated **`tmdb.read`** API — **no separate TMDB key is needed** in the plugin. Includes a native declarative UI settings page to choose your default country/region.
 - **Permissions**: `api.routes` *(sensitive)*, `tmdb.read`, `media.read`, `library.read`, `ui.register`
 - **Configuration**: `defaultRegion` (`IT`, `US`, `GB`, `DE`, `FR`, `ES`, `CA`, `JP`).
-
----
-
-## 5. Before You Watch (`v1.1.4`)
-
-- **Repository**: [`nloreee/oryven-plugin-before-you-watch`](https://github.com/nloreee/oryven-plugin-before-you-watch)
-- **What it does**: Adds a native declarative-UI **Before You Watch** (*Prima di iniziare*) card directly on Movie and TV Show detail pages showing practical checks before pressing play: mid/post-credits scenes, franchise/collection membership, TV series completion or cancellation status, estimated total watch time, regional age rating, and optional spoiler-free content warnings from DoesTheDogDie.
-- **Hybrid Privacy & Caching Model**:
-  - Uses Oryven's mediated **`tmdb.read`** API automatically (no separate TMDB key needed).
-  - The optional DoesTheDogDie API key (`ddtdApiKey`) is stored **server-side by the instance admin** (`adminOnly` settings page with a built-in **Test DoesTheDogDie Key** button) and never exposed to browsers.
-  - Upstream TMDB and DoesTheDogDie responses are cached globally for 7 days across the instance (`storage` global scope), while each user can customize their own warning visibility, category filter, certification region, and max warnings in **Before You Watch — My Preferences** (`storage` user scope).
-- **Permissions**: `api.routes` *(sensitive)*, `tmdb.read`, `storage.read`, `storage.write`, `network.fetch` *(sensitive; allowlisted to `doesthedogdie.com` and `www.doesthedogdie.com`)*, `ui.register`
-- **Admin Configuration**: `defaultRegion`, `ddtdApiKey` *(optional secret)*, `ddtdMinYesVotes` (default `3`), `ddtdMaxWarnings` (default `6`).
