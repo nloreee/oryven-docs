@@ -5,10 +5,10 @@ Oryven provides ready-to-use deployment templates for **Unraid**, **CasaOS / Zim
 All templates deploy the same five-service stack aligned with `docker-compose.prod.yml`:
 
 - `oryven_postgres` (`postgres:18-alpine`, internal only, `/var/lib/postgresql`)
-- `oryven_migrate` (`ghcr.io/nloreee/oryven-api:1.2.3`, runs `bun ./dist/migrate.js` and exits `0`)
-- `oryven_api` (`ghcr.io/nloreee/oryven-api:1.2.3`, internal port `3001`, `/var/lib/oryven`)
-- `oryven_worker` (`ghcr.io/nloreee/oryven-worker:1.2.3`, internal port `3002`, `/var/lib/oryven`)
-- `oryven_web` / `web` (`ghcr.io/nloreee/oryven-web:1.2.3`, container port `80`, default host port `8080`)
+- `oryven_migrate` (`ghcr.io/nloreee/oryven-api:1.2.4`, runs `bun ./dist/migrate.js` and exits `0`)
+- `oryven_api` (`ghcr.io/nloreee/oryven-api:1.2.4`, internal port `3001`, `/var/lib/oryven`)
+- `oryven_worker` (`ghcr.io/nloreee/oryven-worker:1.2.4`, internal port `3002`, `/var/lib/oryven`)
+- `oryven_web` / `web` (`ghcr.io/nloreee/oryven-web:1.2.4`, container port `80`, default host port `8080`)
 
 ::: info Internal DNS Requirement
 `oryven_web` proxies `/api/`, `/api/v1/realtime/ws`, `/health`, and `/ready` to `http://oryven_api:3001`. Keep the API service/container reachable at hostname `oryven_api` on the shared Docker network.
